@@ -1,0 +1,17 @@
+.gdb_history
+**.vcxproj.user
+**.o
+**.bak
+**.orig
+**.cov
+**.tlog
+**.pdb
+**.idb
+**.ilk
+**.log
+**.lib
+.coverage/
+.vs/
+bin/
+obj/
+cert/

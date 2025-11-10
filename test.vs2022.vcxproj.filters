@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Special Files">
+      <UniqueIdentifier>{DD525D68-50C3-08DD-F8D7-0D53FBEC687F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{9B6D66E8-C681-91A3-9859-EFF7E617340B}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="premake4.lua" />
+    <None Include="CompilerCache.props">
+      <Filter>Special Files</Filter>
+    </None>
+    <None Include="LogBuildCommands.props">
+      <Filter>Special Files</Filter>
+    </None>
+    <None Include="project.defaults.props">
+      <Filter>Special Files</Filter>
+    </None>
+    <None Include="project.late.props">
+      <Filter>Special Files</Filter>
+    </None>
+    <None Include="ClVersionRetrieve.targets">
+      <Filter>Special Files</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="test.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+	<!-- When on x64, let's use the x64 toolset binaries -->
+	<Target Name="Prefer64bit" BeforeTargets="SetUserMacroEnvironmentVariables;SetBuildDefaultEnvironmentVariables">
+		<PropertyGroup>
+			<PreferredToolArchitecture Condition="'$(PreferredToolArchitecture)' == '' and ('$(PROCESSOR_ARCHITECTURE)' == 'AMD64')">x64</PreferredToolArchitecture>
+		</PropertyGroup>
+		<SetEnv Name="PreferredToolArchitecture" Value="$(PreferredToolArchitecture)" Prefix="false" />
+	</Target>
+	<!-- Disable compiler cache by setting the Condition to true -->
+	<PropertyGroup Condition="false">
+		<DisableCompilerCache Condition="'$(DisableCompilerCache)' == ''">true</DisableCompilerCache>
+	</PropertyGroup>
+	<ImportGroup>
+		<Import Project="$(MSBuildThisFileDirectory)LogBuildCommands.props" Condition="exists('$(MSBuildThisFileDirectory)LogBuildCommands.props')" />
+		<Import Project="$(MSBuildThisFileDirectory)CompilerCache.props" Condition="exists('$(MSBuildThisFileDirectory)CompilerCache.props') AND '$(DisableCompilerCache)' != 'true'" />
+	</ImportGroup>
+</Project>
